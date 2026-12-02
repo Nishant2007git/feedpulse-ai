@@ -55,4 +55,5 @@ if (is_dir($target)) {
 }
 
 http_response_code(404);
-echo "404 Not Found";
+$_SERVER['SCRIPT_NAME'] = '/404.php';
+require $root . '/404.php';

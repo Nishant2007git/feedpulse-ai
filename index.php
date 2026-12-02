@@ -42,7 +42,9 @@ try {
     error_log('[FeedPulse Index Stats Error] ' . $e->getMessage());
 }
 
+$load3D = true;
 $pageTitle = APP_NAME . ' — Next-Gen Campus Feedback & SLA Resolution Intelligence';
+$pageDescription = 'FeedPulse AI bridges students, faculty, and campus leadership with real-time AI sentiment analysis, guaranteed SLA resolution timelines, and automated multi-tier escalation.';
 require_once __DIR__ . '/includes/header.php';
 ?>
 
@@ -108,8 +110,8 @@ require_once __DIR__ . '/includes/header.php';
   <div class="col-12 col-lg-5 mt-5 mt-lg-0 position-relative d-flex flex-column justify-content-center align-items-center" id="hero-3d-container">
     
     <!-- 3D Holographic WebGL Canvas -->
-    <div id="orb-3d-view" style="width: 100%; height: 380px; position: relative;">
-      <canvas id="webgl-orb-canvas" style="width: 100%; height: 100%; border-radius: var(--fp-radius-xl); filter: drop-shadow(0 20px 45px rgba(59, 130, 246, 0.35));"></canvas>
+    <div id="orb-3d-view">
+      <canvas id="webgl-orb-canvas" style="border-radius: var(--fp-radius-xl); filter: drop-shadow(0 20px 45px rgba(59, 130, 246, 0.35));"></canvas>
       
       <!-- 3D Status Overlay Pill -->
       <div class="position-absolute bottom-0 start-50 translate-middle-x mb-2 px-3 py-1 rounded-pill d-inline-flex align-items-center gap-2" style="background: rgba(10, 22, 40, 0.85); backdrop-filter: blur(14px); border: 1px solid var(--fp-border-glass); font-size: 0.78rem;">
@@ -155,7 +157,7 @@ require_once __DIR__ . '/includes/header.php';
 </section>
 
 <!-- Include 3D WebGL Engine Script -->
-<script src="<?= APP_URL ?>/assets/js/hero-3d.js"></script>
+<script src="<?= APP_URL ?>/assets/js/hero-3d.js" defer></script>
 
 <!-- ─── Live Interactive AI Sentiment Demo ─── -->
 <section id="live-demo" class="my-5 py-4">
@@ -190,19 +192,19 @@ require_once __DIR__ . '/includes/header.php';
           <textarea id="ai-demo-input" class="form-control mb-3" rows="3" placeholder="Type any campus feedback or complaint here to see instant NLP analysis..."></textarea>
           
           <div class="row g-3 text-center">
-            <div class="col-4">
+            <div class="col-12 col-sm-4">
               <div class="p-3 rounded-3" style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--fp-border-glass);">
                 <small class="text-secondary d-block mb-1">Sentiment</small>
                 <div id="ai-demo-sentiment" class="fw-bold fs-5 text-info">Neutral 😐</div>
               </div>
             </div>
-            <div class="col-4">
+            <div class="col-12 col-sm-4">
               <div class="p-3 rounded-3" style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--fp-border-glass);">
                 <small class="text-secondary d-block mb-1">Confidence</small>
                 <div id="ai-demo-conf" class="fw-bold fs-5 text-success">85%</div>
               </div>
             </div>
-            <div class="col-4">
+            <div class="col-12 col-sm-4">
               <div class="p-3 rounded-3" style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--fp-border-glass);">
                 <small class="text-secondary d-block mb-1">Auto-Category</small>
                 <div id="ai-demo-cat" class="fw-bold fs-5 text-warning">Facilities</div>
@@ -242,19 +244,19 @@ require_once __DIR__ . '/includes/header.php';
         Every logged issue receives a strict countdown clock based on category severity (12 hours for cafeteria hygiene, 24 hours for IT/facilities, 48 hours for academic disputes). When a deadline approaches, staff receive urgent warnings; if breached, tickets automatically escalate to the University Dean.
       </p>
       <div class="row g-3">
-        <div class="col-4">
+        <div class="col-12 col-sm-4">
           <div class="p-3 rounded-3" style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--fp-border-glass);">
             <div class="fw-bold text-light">12 Hours</div>
             <small class="text-secondary">Food & Health SLA</small>
           </div>
         </div>
-        <div class="col-4">
+        <div class="col-12 col-sm-4">
           <div class="p-3 rounded-3" style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--fp-border-glass);">
             <div class="fw-bold text-light">24 Hours</div>
             <small class="text-secondary">Facilities & Wi-Fi SLA</small>
           </div>
         </div>
-        <div class="col-4">
+        <div class="col-12 col-sm-4">
           <div class="p-3 rounded-3" style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--fp-border-glass);">
             <div class="fw-bold text-warning">Auto-Escalate</div>
             <small class="text-secondary">To Senior Admin</small>
@@ -435,7 +437,7 @@ require_once __DIR__ . '/includes/header.php';
 </section>
 
 <!-- ─── Call to Action Banner ─── -->
-<section class="my-5 p-5 fp-glass-card text-center position-relative overflow-hidden" style="border: 1px solid rgba(59, 130, 246, 0.35); background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.18), rgba(6, 13, 32, 0.95));">
+<section class="my-5 p-4 p-md-5 fp-glass-card text-center position-relative overflow-hidden" style="border: 1px solid rgba(59, 130, 246, 0.35); background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.18), rgba(6, 13, 32, 0.95));">
   <div class="position-relative" style="z-index: 2;">
     <h2 class="display-5 fw-bold mb-3">Empower Your Campus Governance Today</h2>
     <p class="lead text-secondary mb-4 mx-auto" style="max-width: 620px;">

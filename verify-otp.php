@@ -103,6 +103,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $pageTitle = 'Two-Factor Verification — ' . APP_NAME;
+$pageDescription = 'Two-factor authentication security verification for FeedPulse AI administrators.';
+$pageRobots = 'noindex, nofollow';
 require_once __DIR__ . '/includes/header.php';
 ?>
 

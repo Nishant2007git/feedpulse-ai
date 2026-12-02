@@ -107,6 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $pageTitle = 'Sign In — ' . APP_NAME;
+$pageDescription = 'Sign in to the FeedPulse AI Campus Portal for students, staff, and university administrators.';
 require_once __DIR__ . '/includes/header.php';
 ?>
 

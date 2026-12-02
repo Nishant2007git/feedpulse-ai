@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $pdo->prepare('UPDATE complaints SET assigned_to = ?, updated_at = NOW() WHERE id = ?')
                         ->execute([$newStaffId, $cid]);
 
-                    $pdo->prepare('INSERT INTO complaint_updates (complaint_id, updated_by, old_status, new_status, note) VALUES (?, ?, ?, ?, "Assigned to staff by Administrator")')
+                    $pdo->prepare("INSERT INTO complaint_updates (complaint_id, updated_by, old_status, new_status, note) VALUES (?, ?, ?, ?, 'Assigned to staff by Administrator')")
                         ->execute([$cid, $adminId, $c['status'], $c['status']]);
 
                     notifyComplaintAssigned($pdo, $c, $newStaffId);

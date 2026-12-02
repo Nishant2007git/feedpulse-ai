@@ -80,6 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $pageTitle = 'Student Registration — ' . APP_NAME;
+$pageDescription = 'Create a FeedPulse AI student account to submit anonymous campus feedback, track complaints, and earn civic engagement points.';
 require_once __DIR__ . '/includes/header.php';
 ?>
 

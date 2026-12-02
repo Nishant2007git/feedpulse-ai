@@ -21,15 +21,16 @@ class FeedPulse3DEngine {
     const canvas = document.getElementById('webgl-orb-canvas');
     if (!canvas || typeof THREE === 'undefined') return;
 
-    const width = this.container.clientWidth || 480;
-    const height = 440;
+    const viewBox = document.getElementById('orb-3d-view') || this.container;
+    const width = viewBox.clientWidth || 320;
+    const height = viewBox.clientHeight || 380;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
     camera.position.z = 4.8;
 
     const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setSize(width, height);
+    renderer.setSize(width, height, false);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
     // 1. Core Glowing Sphere (Holographic AI Sentiment Mesh)
@@ -151,10 +152,11 @@ class FeedPulse3DEngine {
 
     // Resize listener
     window.addEventListener('resize', () => {
-      const newW = this.container.clientWidth || 480;
-      camera.aspect = newW / height;
+      const newW = viewBox.clientWidth || 320;
+      const newH = viewBox.clientHeight || 380;
+      camera.aspect = newW / newH;
       camera.updateProjectionMatrix();
-      renderer.setSize(newW, height);
+      renderer.setSize(newW, newH, false);
     });
   }
 

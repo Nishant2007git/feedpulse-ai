@@ -4,6 +4,8 @@
 // ============================================================
 require_once __DIR__ . '/config/app.php';
 $pageTitle = '403 Forbidden — ' . APP_NAME;
+$pageDescription = 'Access denied. You do not have permission to view this page.';
+$pageRobots = 'noindex, nofollow';
 require_once __DIR__ . '/includes/header.php';
 ?>
 

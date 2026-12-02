@@ -82,7 +82,7 @@ require_once __DIR__ . '/../includes/header.php';
     <h2 class="fw-bold mb-1"><i class="bi bi-people-fill text-accent me-2"></i>Campus User Directory</h2>
     <p class="text-secondary small mb-0">Role provisioning, account status activation, and departmental mapping</p>
   </div>
-  <div class="d-flex gap-2">
+  <div class="d-flex flex-wrap gap-2">
     <a href="<?= APP_URL ?>/admin/users.php" class="fp-btn <?= empty($roleFilter) ? 'fp-btn-primary' : 'fp-btn-glass' ?>" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;">All</a>
     <a href="<?= APP_URL ?>/admin/users.php?role=student" class="fp-btn <?= $roleFilter === 'student' ? 'fp-btn-primary' : 'fp-btn-glass' ?>" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;">Students</a>
     <a href="<?= APP_URL ?>/admin/users.php?role=staff" class="fp-btn <?= $roleFilter === 'staff' ? 'fp-btn-primary' : 'fp-btn-glass' ?>" style="padding: 0.4rem 0.85rem; font-size: 0.85rem;">Staff</a>

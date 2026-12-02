@@ -1,14 +1,15 @@
 /**
  * FeedPulse AI — Main Frontend Script
- * Notification polling, Theme toggling, Spline 3D fallback, Realtime AI feedback
+ * Notification polling, Theme toggling, Mobile Menu, Double-submit guard, Realtime AI feedback
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
+  initMobileMenu();
   initNotificationBell();
-  initSplineFallback();
   initStarRatings();
   initAiSentimentAnalyzer();
+  initFormSubmitGuards();
   initPwaServiceWorker();
 });
 
@@ -19,6 +20,21 @@ function initPwaServiceWorker() {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     });
   }
+}
+
+// ── Mobile Hamburger Menu Auto-Close ───────────────────────
+function initMobileMenu() {
+  const mobileMenu = document.getElementById('fp-mobile-menu');
+  if (!mobileMenu) return;
+
+  mobileMenu.querySelectorAll('.fp-mobile-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('show') && typeof bootstrap !== 'undefined') {
+        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(mobileMenu);
+        bsCollapse.hide();
+      }
+    });
+  });
 }
 
 // ── Theme Switcher ─────────────────────────────────────────
@@ -35,6 +51,28 @@ function initThemeToggle() {
       localStorage.setItem('fp-theme', next);
     });
   }
+}
+
+// ── Duplicate Form Submission Guard ────────────────────────
+function initFormSubmitGuards() {
+  document.querySelectorAll('form[method="POST"], form[method="post"]').forEach((form) => {
+    form.addEventListener('submit', () => {
+      if (!form.checkValidity()) return;
+      const submitBtn = form.querySelector('button[type="submit"]:not([data-no-lock])');
+      if (submitBtn && !submitBtn.disabled) {
+        submitBtn.dataset.originalHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Processing...';
+        // Safety fallback unlock after 10s in case browser cancels navigation
+        setTimeout(() => {
+          if (submitBtn.disabled && submitBtn.dataset.originalHtml) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = submitBtn.dataset.originalHtml;
+          }
+        }, 10000);
+      }
+    });
+  });
 }
 
 // ── Notification Bell Polling & Realtime Toasts ────────────
@@ -59,14 +97,13 @@ function initNotificationBell() {
           bellBadge.style.display = 'none';
         }
 
-        // If new notifications arrived while viewing the portal, trigger a live toast
         if (lastUnreadCount !== null && currentCount > lastUnreadCount) {
           fetchLatestNotificationToast(baseUrl);
         }
         lastUnreadCount = currentCount;
       }
     } catch (e) {
-      console.warn('Notifications poll paused');
+      // Silently pause polling if offline
     }
   }
 
@@ -83,10 +120,7 @@ function initNotificationBell() {
     } catch (e) {}
   }
 
-  // Initial check on load
   checkNotifications();
-
-  // Poll every 20 seconds
   setInterval(checkNotifications, 20000);
 }
 
@@ -103,7 +137,7 @@ function showNotificationToast(title, message, link) {
 
   const toastId = 'fp-toast-' + Date.now();
   const toastHtml = `
-    <div id="${toastId}" class="fp-live-toast p-3 mb-2 rounded-3 shadow-lg" style="background: rgba(10, 22, 40, 0.95); border: 1px solid rgba(6, 182, 212, 0.45); backdrop-filter: blur(16px); color: #fff; max-width: 360px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); animation: fpSlideUp 0.35s ease;">
+    <div id="${toastId}" class="fp-live-toast p-3 mb-2 rounded-3 shadow-lg" style="background: rgba(10, 22, 40, 0.95); border: 1px solid rgba(6, 182, 212, 0.45); backdrop-filter: blur(16px); color: #fff; max-width: 360px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
       <div class="d-flex align-items-start justify-content-between gap-2">
         <div class="d-flex gap-2">
           <i class="bi bi-bell-fill text-info fs-5 mt-1"></i>
@@ -113,13 +147,12 @@ function showNotificationToast(title, message, link) {
             ${link ? `<a href="${link}" class="small text-accent text-decoration-none fw-semibold mt-1 d-inline-block">Open Notifications &rarr;</a>` : ''}
           </div>
         </div>
-        <button type="button" class="btn-close btn-close-white" style="font-size: 0.65rem;" onclick="document.getElementById('${toastId}').remove()"></button>
+        <button type="button" class="btn-close btn-close-white" aria-label="Close" style="font-size: 0.65rem;" onclick="document.getElementById('${toastId}').remove()"></button>
       </div>
     </div>
   `;
   container.insertAdjacentHTML('beforeend', toastHtml);
 
-  // Auto-dismiss after 6 seconds
   setTimeout(() => {
     const el = document.getElementById(toastId);
     if (el) {
@@ -135,38 +168,6 @@ function escapeHtml(str) {
   const div = document.createElement('div');
   div.textContent = str;
   return div.innerHTML;
-}
-
-// ── Spline 3D Canvas Fallback ────────────────────────────────
-function initSplineFallback() {
-  const splineViewer = document.querySelector('spline-viewer');
-  const fallbackContainer = document.getElementById('spline-fallback-canvas');
-
-  if (!fallbackContainer) return;
-
-  // Check if WebGL is supported
-  const canvas = document.createElement('canvas');
-  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-
-  if (!gl && splineViewer) {
-    splineViewer.style.display = 'none';
-    fallbackContainer.style.display = 'block';
-    renderFallback3DOrb(fallbackContainer);
-  }
-}
-
-function renderFallback3DOrb(container) {
-  container.innerHTML = `
-    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
-      <div style="width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #06B6D4, #4F46E5 60%, #1E40AF); box-shadow: 0 0 50px rgba(79, 70, 229, 0.6); animation: fpPulse 4s infinite ease-in-out;"></div>
-    </div>
-    <style>
-      @keyframes fpPulse {
-        0%, 100% { transform: scale(1) rotate(0deg); filter: hue-rotate(0deg); }
-        50% { transform: scale(1.08) rotate(180deg); filter: hue-rotate(45deg); }
-      }
-    </style>
-  `;
 }
 
 // ── Star Ratings ────────────────────────────────────────────
@@ -190,7 +191,9 @@ function initAiSentimentAnalyzer() {
 
   if (!commentBox || !sentimentDisplay) return;
 
+  const baseUrl = document.body.dataset.baseUrl || '';
   let debounceTimer = null;
+
   commentBox.addEventListener('input', () => {
     clearTimeout(debounceTimer);
     const text = commentBox.value.trim();
@@ -205,7 +208,7 @@ function initAiSentimentAnalyzer() {
         const formData = new FormData();
         formData.append('text', text);
 
-        const res = await fetch('/feedpulse-ai/api/ai-sentiment.php', {
+        const res = await fetch(`${baseUrl}/api/ai-sentiment.php`, {
           method: 'POST',
           body: formData
         });
@@ -214,7 +217,7 @@ function initAiSentimentAnalyzer() {
           const data = await res.json();
           sentimentDisplay.style.display = 'inline-flex';
           sentimentDisplay.className = `fp-badge fp-badge--ai fp-badge--${data.badge_class}`;
-          sentimentDisplay.innerHTML = `${data.icon} AI Sentiment: <strong>${data.sentiment}</strong> (${Math.round(data.confidence * 100)}%)`;
+          sentimentDisplay.innerHTML = `${data.icon} AI Sentiment: <strong>${escapeHtml(data.sentiment)}</strong> (${Math.round(data.confidence * 100)}%)`;
         }
       } catch (err) {
         // Silently skip if network or endpoint unreached

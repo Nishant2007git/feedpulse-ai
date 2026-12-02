@@ -13,7 +13,7 @@ $pdo = getDB();
 
 // Department Performance Matrix
 $deptStatsStmt = $pdo->query(
-    'SELECT 
+    "SELECT 
        d.name, d.code,
        COUNT(DISTINCT c.id) as total_complaints,
        SUM(CASE WHEN c.sla_breached = 1 THEN 1 ELSE 0 END) as breached_count,
@@ -22,7 +22,7 @@ $deptStatsStmt = $pdo->query(
      LEFT JOIN complaints c ON c.department_id = d.id
      LEFT JOIN feedback fb ON fb.department_id = d.id AND fb.moderation_status = 'approved'
      GROUP BY d.id, d.name, d.code
-     ORDER BY total_complaints DESC'
+     ORDER BY total_complaints DESC"
 );
 $deptStats = $deptStatsStmt->fetchAll();
 

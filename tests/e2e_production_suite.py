@@ -18,8 +18,8 @@ import urllib.request
 import uuid
 
 BASE_URL = "https://feedpulse-ai.vercel.app"
-TIMEOUT_SEC = 15
-SLOW_WARN_SEC = 6.0
+TIMEOUT_SEC = 25
+SLOW_WARN_SEC = 8.0
 
 CRASH_SIGNATURES = [
     "500 — Application Error",

@@ -88,6 +88,8 @@ if (session_status() === PHP_SESSION_NONE) {
         ini_set('session.cookie_secure', '1');
     }
     session_name('FPSESSID');
+    require_once __DIR__ . '/session.php';
+    session_set_save_handler(new DbSessionHandler(), true);
 }
 
 // Error & Exception Handling

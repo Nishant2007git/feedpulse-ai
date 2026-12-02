@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "regions": ["sin1"],
   "crons": [
     {
       "path": "/cron/check_sla.php?secret=feedpulse_cron_secret",

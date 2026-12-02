@@ -77,8 +77,10 @@
 
   <!-- Bootstrap 5 Bundle JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <?php if (!empty($loadCharts)): ?>
   <!-- Chart.js for Dashboards -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <?php endif; ?>
   <!-- FeedPulse Core Scripts -->
   <script src="<?= APP_URL ?>/assets/js/main.js" defer></script>
 </body>

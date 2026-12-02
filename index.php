@@ -23,20 +23,23 @@ $stats = [
 ];
 
 try {
-    $resCount = (int)$pdo->query("SELECT COUNT(*) FROM complaints WHERE status IN ('resolved', 'closed')")->fetchColumn();
-    $stats['resolved'] = $resCount;
+    $row = $pdo->query(
+        "SELECT
+            (SELECT COUNT(*) FROM complaints WHERE status IN ('resolved', 'closed')) AS resolved_cnt,
+            (SELECT COUNT(*) FROM departments WHERE is_active = 1) AS dept_cnt,
+            (SELECT ROUND(AVG(rating) * 20) FROM feedback WHERE rating > 0) AS avg_sat,
+            (SELECT ROUND(AVG(TIMESTAMPDIFF(HOUR, created_at, resolved_at))) FROM complaints WHERE resolved_at IS NOT NULL) AS avg_hrs"
+    )->fetch();
 
-    $deptCount = (int)$pdo->query('SELECT COUNT(*) FROM departments WHERE is_active = 1')->fetchColumn();
-    $stats['departments'] = $deptCount;
-
-    $avgSat = $pdo->query('SELECT ROUND(AVG(rating) * 20) FROM feedback WHERE rating > 0')->fetchColumn();
-    if ($avgSat !== null && (int)$avgSat > 0) {
-        $stats['satisfaction'] = (int)$avgSat;
-    }
-
-    $avgHours = $pdo->query('SELECT ROUND(AVG(TIMESTAMPDIFF(HOUR, created_at, resolved_at))) FROM complaints WHERE resolved_at IS NOT NULL')->fetchColumn();
-    if ($avgHours !== null && (int)$avgHours > 0) {
-        $stats['avg_sla_hours'] = (int)$avgHours;
+    if ($row) {
+        $stats['resolved'] = (int)$row['resolved_cnt'];
+        $stats['departments'] = (int)$row['dept_cnt'];
+        if ($row['avg_sat'] !== null && (int)$row['avg_sat'] > 0) {
+            $stats['satisfaction'] = (int)$row['avg_sat'];
+        }
+        if ($row['avg_hrs'] !== null && (int)$row['avg_hrs'] > 0) {
+            $stats['avg_sla_hours'] = (int)$row['avg_hrs'];
+        }
     }
 } catch (Exception $e) {
     error_log('[FeedPulse Index Stats Error] ' . $e->getMessage());

@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif ($newPass !== $confPass) {
             $error = 'New passwords do not match.';
         } else {
-            $newHash = password_hash($newPass, PASSWORD_BCRYPT, ['cost' => 12]);
+            $newHash = password_hash($newPass, PASSWORD_BCRYPT, ['cost' => 10]);
             $pdo->prepare('UPDATE users SET password_hash = ?, updated_at = NOW() WHERE id = ?')
                 ->execute([$newHash, $userId]);
 

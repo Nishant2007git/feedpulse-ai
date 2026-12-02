@@ -35,6 +35,7 @@ $escStmt = $pdo->query(
 );
 $urgentTickets = $escStmt->fetchAll();
 
+$loadCharts = true;
 $pageTitle = 'Command Center — ' . APP_NAME;
 require_once __DIR__ . '/../includes/header.php';
 ?>

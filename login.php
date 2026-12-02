@@ -48,9 +48,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Successful verification
                 resetRateLimit($pdo, 'login');
 
-                // Check if password hash needs upgrade
-                if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT, ['cost' => 12])) {
-                    $newHash = password_hash($password, PASSWORD_DEFAULT, ['cost' => 12]);
+                // Check if password hash needs upgrade (cost 10 is optimal for serverless CPU)
+                if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT, ['cost' => 10])) {
+                    $newHash = password_hash($password, PASSWORD_DEFAULT, ['cost' => 10]);
                     $pdo->prepare('UPDATE users SET password_hash = ? WHERE id = ?')->execute([$newHash, $user['id']]);
                 }
 

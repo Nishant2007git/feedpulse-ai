@@ -84,6 +84,7 @@ function initNotificationBell() {
   let lastUnreadCount = null;
 
   async function checkNotifications() {
+    if (document.hidden) return;
     try {
       const res = await fetch(`${baseUrl}/api/notifications.php?action=count`);
       if (res.ok) {
@@ -121,7 +122,7 @@ function initNotificationBell() {
   }
 
   checkNotifications();
-  setInterval(checkNotifications, 20000);
+  setInterval(checkNotifications, 60000);
 }
 
 // ── Floating Real-time Toast System ─────────────────────────

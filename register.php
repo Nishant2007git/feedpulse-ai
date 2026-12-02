@@ -47,8 +47,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
                 $pdo->beginTransaction();
 
-                // Hash password using PASSWORD_DEFAULT
-                $hash = password_hash($password, PASSWORD_DEFAULT, ['cost' => 12]);
+                // Hash password using PASSWORD_DEFAULT (cost 10 for fast serverless auth)
+                $hash = password_hash($password, PASSWORD_DEFAULT, ['cost' => 10]);
 
                 $insert = $pdo->prepare(
                     "INSERT INTO users (name, email, password_hash, role, department_id, roll_number, phone, is_active) 

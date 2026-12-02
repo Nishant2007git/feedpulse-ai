@@ -26,6 +26,7 @@ $deptStatsStmt = $pdo->query(
 );
 $deptStats = $deptStatsStmt->fetchAll();
 
+$loadCharts = true;
 $pageTitle = 'Institutional Analytics — ' . APP_NAME;
 require_once __DIR__ . '/../includes/header.php';
 ?>
